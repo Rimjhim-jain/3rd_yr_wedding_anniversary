@@ -1,0 +1,240 @@
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Two-layer system: blurred bg fill + contained sharp image ── */
+.slide-bg-blur {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.45) saturate(1.4);
+  transform: scale(1.08);
+  z-index: 1;
+  transition: opacity 0.9s ease;
+}
+
+.slide-bg-contain {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* entrance / exit */
+.slide-exit-blur    { animation: fadeOut 0.9s ease forwards; }
+.slide-exit-contain { animation: fadeOut 0.9s ease forwards; z-index: 2; }
+.slide-enter-blur   { animation: fadeIn  0.9s ease forwards; }
+.slide-enter-contain { animation: fadeIn 0.9s ease forwards; z-index: 3; }
+
+.kb-zoom-in  { animation: fadeIn 0.9s ease forwards, kenBurnsIn  5s ease forwards; }
+.kb-zoom-out { animation: fadeIn 0.9s ease forwards, kenBurnsOut 5s ease forwards; }
+
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fadeOut { from { opacity: 1 } to { opacity: 0 } }
+
+@keyframes kenBurnsIn {
+  from { transform: scale(1)    translate(0,    0); }
+  to   { transform: scale(1.07) translate(-1%, -1%); }
+}
+@keyframes kenBurnsOut {
+  from { transform: scale(1.07) translate(1%, 1%); }
+  to   { transform: scale(1)    translate(0,   0); }
+}
+
+/* ── Vignette overlay ── */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 30%, transparent 60%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+}
+
+/* ── Top bar ── */
+.slide-topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+}
+
+.slide-title-badge {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+}
+
+.slide-counter {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.65);
+}
+
+/* ── Caption ── */
+.slide-caption {
+  position: absolute;
+  bottom: 100px;
+  left: 0; right: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 0 60px;
+  animation: captionIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-caption p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.8vw, 1.6rem);
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+@keyframes captionIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Nav arrows ── */
+.slide-btn {
+  position: absolute;
+  z-index: 10;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  border-radius: 50%;
+  width: 50px; height: 50px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.slide-btn:hover {
+  background: rgba(201,116,143,0.45);
+  border-color: rgba(201,116,143,0.7);
+}
+
+.slide-btn-left  { left: 24px;  top: 50%; transform: translateY(-50%); }
+.slide-btn-right { right: 24px; top: 50%; transform: translateY(-50%); }
+.slide-btn-left:hover  { transform: translateY(-50%) scale(1.1); }
+.slide-btn-right:hover { transform: translateY(-50%) scale(1.1); }
+
+/* ── Bottom controls bar ── */
+.slide-controls {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+.slide-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s, transform 0.3s, width 0.3s;
+}
+.dot.active {
+  background: #fff;
+  transform: scale(1.6);
+}
+
+.slide-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slide-btn-play {
+  position: static;
+  transform: none;
+  width: 40px; height: 40px;
+  font-size: 0.9rem;
+}
+.slide-btn-play:hover { transform: scale(1.1); }
+
+.slide-btn-fullscreen {
+  position: static;
+  transform: none;
+  width: 40px; height: 40px;
+  font-size: 1rem;
+}
+.slide-btn-fullscreen:hover { transform: scale(1.1); }
+
+/* ── Progress bar ── */
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.12);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9748f, #c9a96e);
+  transition: width 0.1s linear;
+}
+
+/* ── Swipe hint ── */
+.swipe-hint {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: hintFade 3s ease 2s forwards;
+  opacity: 0;
+}
+@keyframes hintFade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .slide-btn-left  { left: 10px; width: 40px; height: 40px; }
+  .slide-btn-right { right: 10px; width: 40px; height: 40px; }
+  .slide-caption   { bottom: 90px; padding: 0 20px; }
+}

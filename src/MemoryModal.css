@@ -1,0 +1,64 @@
+/* ── Overlay ── */
+.mm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(8, 3, 6, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mmOverlayIn 0.4s ease forwards;
+}
+
+@keyframes mmOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal box ── */
+.mm-modal {
+  position: relative;
+  width: min(96vw, 1100px);
+  height: min(92vh, 700px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.07);
+  animation: mmModalIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mmModalIn {
+  from { opacity: 0; transform: scale(0.88) translateY(30px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* Slideshow fills the modal completely */
+.mm-modal .slideshow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+/* ── Close button ── */
+.mm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 400;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.mm-close:hover {
+  background: rgba(201,116,143,0.6);
+  transform: scale(1.1) rotate(90deg);
+}
